@@ -1432,6 +1432,21 @@ revealIn(document);
   spy();
 })();
 
+/* ---- Footer: live local time in Amsterdam. ---- */
+(function footerClock() {
+  var el = document.getElementById('footerClock');
+  if (!el) return;
+  function tick() {
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/Amsterdam'
+      }).format(new Date());
+    } catch (e) { el.textContent = ''; }
+  }
+  tick();
+  setInterval(tick, 15000);
+})();
+
 /* ---- How it works, to try: the emotion picked under Log shapes the week card in See and the
    insight in Decide (no app names, no advice to delete). ---- */
 (function awaHowItWorks() {
